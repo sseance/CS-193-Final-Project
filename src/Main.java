@@ -143,6 +143,20 @@ public class Main {
         System.out.println("Availability removed.");
     }
 
+    static void completeAssignment() {
+        int index = selectAssignment();
+        if(index == -1) {
+            return;
+        }
+        Assignment assignment = assignments.get(index);
+        if(assignment.isCompleted()) {
+            System.out.println("Assignment is already completed.");
+            return;
+        }
+        assignment.actualMinutes = readInt("Acutal minutes taken: ", 1, Integer.MAX_VALUE);
+        System.out.println("Assignment completed.");
+    }
+
     public static void main(String[] args) {
         while(true) {
             printMenu();
@@ -156,7 +170,7 @@ public class Main {
                 case "6" -> viewAvailability();
                 case "7" -> removeAvailability();
                 case "8" -> Scheduler.generateSchedule(assignments, availableSlots);
-                case "9" -> System.out.println("Complete assignment");
+                case "9" -> completeAssignment();
                 case "0" -> {
                     scanner.close();
                     return;
