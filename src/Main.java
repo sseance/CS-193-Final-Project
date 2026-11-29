@@ -54,8 +54,8 @@ public class Main {
     }
 
     static Assignment readAssignment() {
-        String name = readString("Name: ");
-        String category = readString("Category: ");
+        String name = readField("Name: ");
+        String category = readField("Category: ");
         LocalDateTime deadline = readDateTime("Deadline (YYYY-MM-DD HH:MM): ");
         int difficulty = readInt("Difficulty (1-5): ", 1, 5);
         int estimatedMinutes = readInt("Estimated minutes: ", 1, Integer.MAX_VALUE);
@@ -153,11 +153,23 @@ public class Main {
             System.out.println("Assignment is already completed.");
             return;
         }
-        assignment.actualMinutes = readInt("Acutal minutes taken: ", 1, Integer.MAX_VALUE);
+        assignment.actualMinutes = readInt("Actual minutes taken: ", 1, Integer.MAX_VALUE);
         System.out.println("Assignment completed.");
     }
 
+    static String readField(String prompt) {
+        while(true) {
+            String value = readString(prompt);
+            // restrict delimiters so CSV records can be parsed without escaping
+            if(!value.isEmpty() && !value.contains(",") && !value.contains("\"")) {
+                return value;
+            }
+            System.out.println("Input cannot be empty or contains commas or quotes");
+        }
+    }
+
     public static void main(String[] args) {
+        DataManager.load(assignments, availableSlots);
         while(true) {
             printMenu();
 
@@ -177,6 +189,7 @@ public class Main {
                 }
                 default -> System.out.println("Invalid choice");
             }
+            DataManager.save(assignments, availableSlots);
         }
     }
 }
