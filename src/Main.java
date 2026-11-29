@@ -109,6 +109,40 @@ public class Main {
         System.out.println("Assignment removed.");
     }
 
+    static void addAvailability() {
+        LocalDateTime start = readDateTime("Start (YYYY-MM-DD HH:MM): ");
+        LocalDateTime end = readDateTime("End (YYYY-MM-DD HH:MM): ");
+        if(!end.isAfter(start)) {
+            System.out.println("End must be after start.");
+            return;
+        }
+        availableSlots.add(new TimeSlot(start, end));
+        System.out.println("Availability added.");
+    }
+
+    static void viewAvailability() {
+        if(availableSlots.isEmpty()) {
+            System.out.println("No availability.");
+            return;
+        }
+        for(int i = 0; i < availableSlots.size(); i++) {
+            System.out.println((i + 1) + ". " + availableSlots.get(i));
+        }
+    }
+
+    static void removeAvailability() {
+        viewAvailability();
+        if(availableSlots.isEmpty()) {
+            return;
+        }
+        int index = readInt("Time slot number (0 to cancel): ", 0, availableSlots.size()) - 1;
+        if(index == -1) {
+            return;
+        }
+        availableSlots.remove(index);
+        System.out.println("Availability removed.");
+    }
+
     public static void main(String[] args) {
         while(true) {
             printMenu();
@@ -118,9 +152,9 @@ public class Main {
                 case "2" -> viewAssignments();
                 case "3" -> editAssignment();
                 case "4" -> removeAssignment();
-                case "5" -> System.out.println("Add availability");
-                case "6" -> System.out.println("View availability");
-                case "7" -> System.out.println("Remove availability");
+                case "5" -> addAvailability();
+                case "6" -> viewAvailability();
+                case "7" -> removeAvailability();
                 case "8" -> System.out.println("Generate schedule");
                 case "9" -> System.out.println("Complete assignment");
                 case "0" -> {
