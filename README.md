@@ -23,6 +23,11 @@ A java application that helps college students organize assignments by automatic
 - Scheduling: Greedy algorithm prioritizing deadlines
 - External APIs: None
 
+## Features added from Scheduled
+- Predict assignment durations using historical completion times
+  from assignments with similar categories and difficulty levels.
+- Automatically incorporate predicted durations into generated schedules.
+
 ## Design Documents
 ### Eisenhower Matrix
 ![Eisenhower Matrix](docs/eisenhower matrix.pdf)

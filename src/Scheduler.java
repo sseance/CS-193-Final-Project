@@ -38,7 +38,7 @@ public class Scheduler {
         int slotIndex = 0;
         System.out.println("\n<== Generated Schedule ==>");
         for(Assignment assignment : pending) {
-            long remainingMinutes = assignment.estimatedMinutes;
+            long remainingMinutes = DurationPredictor.predictDuration(assignment, assignments);
             while(remainingMinutes > 0 && slotIndex < slots.size()) {
                 TimeSlot slot = slots.get(slotIndex);
                 if(!slot.start.isBefore(assignment.deadline)) {
