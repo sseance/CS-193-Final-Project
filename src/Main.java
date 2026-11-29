@@ -1,9 +1,12 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 
 public class Main {
     static final ArrayList<Assignment> assignments = new ArrayList<>();
     static final ArrayList<TimeSlot> availableSlots = new ArrayList<>();
+    static final Scanner scanner = new Scanner(System.in);
 
     static void printMenu() {
         String ret = "\n<== Assignment Scheduler ==>\n";
@@ -18,18 +21,103 @@ public class Main {
         ret += "9. Complete assignment\n";
         ret += "0. Exit\n";
         ret += "Choice: ";
-        System.out.println(ret);
+        System.out.print(ret);
     }
+
+    static String readString(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine().trim();
+    }
+
+    static int readInt(String prompt, int min, int max) {
+        while(true) {
+            try {
+                int value = Integer.parseInt(readString(prompt));
+                if(value >= min && value <= max) {
+                    return value;
+                }
+            } catch(NumberFormatException e) {
+                // Invalid input is handled by the shared error message below.
+            }
+            System.out.println("Enter an integer between " + min + " and " + max + ".");
+        } 
+    }
+
+    static LocalDateTime readDateTime(String prompt) {
+        while(true) {
+            try {
+                return LocalDateTime.parse(readString(prompt).replace(" ", "T"));
+            } catch(DateTimeParseException e) {
+                System.out.println("Use YYYY-MM-DD HH:MM.");
+            }
+        }
+    }
+
+    static Assignment readAssignment() {
+        String name = readString("Name: ");
+        String category = readString("Category: ");
+        LocalDateTime deadline = readDateTime("Deadline (YYYY-MM-DD HH:MM): ");
+        int difficulty = readInt("Difficulty (1-5): ", 1, 5);
+        int estimatedMinutes = readInt("Estimated minutes: ", 1, Integer.MAX_VALUE);
+
+        return new Assignment(name, category, deadline, difficulty, estimatedMinutes);
+    }
+
+    static void addAssignment() {
+        assignments.add(readAssignment());
+        System.out.println("Assignment added.");
+    }
+
+    static void viewAssignments() {
+        if(assignments.isEmpty()) {
+            System.out.println("No assignments.");
+            return;
+        }
+        for(int i = 0; i < assignments.size(); i++) {
+            System.out.println((i + 1) + ". " + assignments.get(i));
+        }
+    }
+
+    static int selectAssignment() {
+        viewAssignments();
+
+        if(assignments.isEmpty()) {
+            return -1;
+        }
+        // Displays using first index being 1, internally converts to 0 indexed
+        return readInt("Assignment number (0 to cancel): ", 0, assignments.size()) - 1;
+    }
+
+    static void editAssignment() {
+        int index = selectAssignment();
+        if(index == -1) {
+            return;
+        }
+        Assignment updated = readAssignment();
+        // Preserve completion history when editing assignment details.
+        updated.actualMinutes = assignments.get(index).actualMinutes;
+        assignments.set(index, updated);
+        System.out.println("Assignment updated.");
+    }
+
+    static void removeAssignment() {
+        int index = selectAssignment();
+        if(index == -1) {
+            return;
+        }
+        assignments.remove(index);
+        System.out.println("Assignment removed.");
+    }
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         while(true) {
             printMenu();
 
             switch(scanner.nextLine().trim()) {
-                case "1" -> System.out.println("Add assignments");
-                case "2" -> System.out.println("View assignments");
-                case "3" -> System.out.println("Edit assignments");
-                case "4" -> System.out.println("Remove assignment");
+                case "1" -> addAssignment();
+                case "2" -> viewAssignments();
+                case "3" -> editAssignment();
+                case "4" -> removeAssignment();
                 case "5" -> System.out.println("Add availability");
                 case "6" -> System.out.println("View availability");
                 case "7" -> System.out.println("Remove availability");
