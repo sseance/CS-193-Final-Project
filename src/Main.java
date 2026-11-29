@@ -46,7 +46,7 @@ public class Main {
     static LocalDateTime readDateTime(String prompt) {
         while(true) {
             try {
-                return LocalDateTime.parse(readString(prompt).replace(" ", "T"));
+                return LocalDateTime.parse(readString(prompt).replace(" ", "T")).withSecond(0).withNano(0);
             } catch(DateTimeParseException e) {
                 System.out.println("Use YYYY-MM-DD HH:MM.");
             }
@@ -155,7 +155,7 @@ public class Main {
                 case "5" -> addAvailability();
                 case "6" -> viewAvailability();
                 case "7" -> removeAvailability();
-                case "8" -> System.out.println("Generate schedule");
+                case "8" -> Scheduler.generateSchedule(assignments, availableSlots);
                 case "9" -> System.out.println("Complete assignment");
                 case "0" -> {
                     scanner.close();
