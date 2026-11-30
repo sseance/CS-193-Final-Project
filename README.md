@@ -167,7 +167,6 @@ CS-193-Final-Project/
 │   ├── Scheduler.java
 │   ├── DataManager.java
 │   └── DurationPredictor.java
-├── tests/
 ├── docs/
 ├── .gitignore
 └── README.md
